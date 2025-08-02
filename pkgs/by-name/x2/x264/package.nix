@@ -5,6 +5,7 @@
   nasm,
   testers,
   enableShared ? !stdenv.hostPlatform.isStatic,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (
@@ -85,6 +86,12 @@ stdenv.mkDerivation (
     ];
 
     nativeBuildInputs = lib.optional stdenv.hostPlatform.isx86 nasm;
+
+    doInstallCheck = true;
+
+    nativeInstallCheckInputs = [ versionCheckHook ];
+
+    versionCheckProgramArg = "--version";
 
     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
