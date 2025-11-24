@@ -83,10 +83,12 @@ assert lib.assertMsg (
     && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
   aws-c-common,
   aws-sdk-cpp,
-  # FIXME support Darwin once https://github.com/NixOS/nixpkgs/pull/392918 lands
   withDtrace ?
-    lib.meta.availableOn stdenv.hostPlatform libsystemtap
-    && lib.meta.availableOn stdenv.buildPlatform systemtap-sdt,
+    (
+      lib.meta.availableOn stdenv.hostPlatform libsystemtap
+      && lib.meta.availableOn stdenv.buildPlatform systemtap-sdt
+    )
+    || stdenv.hostPlatform.isDarwin,
   # RISC-V support in progress https://github.com/seccomp/libseccomp/pull/50
   withLibseccomp ? lib.meta.availableOn stdenv.hostPlatform libseccomp,
   libseccomp,
@@ -255,7 +257,9 @@ stdenv.mkDerivation (finalAttrs: {
     mdbook-linkcheck2
     cacert
   ]
-  ++ lib.optionals withDtrace [ systemtap-sdt ]
+  ++ lib.optionals withDtrace (
+    if stdenv.hostPlatform.isDarwin then [ darwin.dtrace ] else [ systemtap-sdt ]
+  )
   ++ lib.optionals pastaFod [ passt ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linuxMinimal ]
   ++ lib.optionals (withPlugins && finalAttrs.doInstallCheck) [
@@ -288,7 +292,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (stdenv.hostPlatform.isx86_64) [ libcpuid ]
   ++ lib.optionals withLibseccomp [ libseccomp ]
   ++ lib.optionals withAWS [ aws-sdk-cpp ]
-  ++ lib.optionals withDtrace [ libsystemtap ]
+  ++ lib.optionals (withDtrace && !stdenv.hostPlatform.isDarwin) [ libsystemtap ]
   ++ lib.optionals useMimalloc [ mimalloc ];
 
   inherit cargoDeps;
