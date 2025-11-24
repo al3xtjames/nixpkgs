@@ -3,6 +3,7 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+  darwin,
   pkg-config,
   zstd,
   nix-update-script,
@@ -31,7 +32,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-RNfnqA4x1/Tb7IAYJtP5NhMiW5SahQ7AKldIIkz8sYs=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    darwin.dtrace
+  ];
 
   buildInputs = [
     zstd
