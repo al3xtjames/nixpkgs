@@ -209,6 +209,7 @@ lib.makeExtensible (
           lixFunctional2Pytest92Patch
 
           ./lix-f1-subjectaltname.patch
+          ./limit-optional-pkgconfig-deps.patch
         ];
       };
     };
