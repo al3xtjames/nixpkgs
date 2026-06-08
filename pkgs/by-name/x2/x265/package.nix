@@ -6,6 +6,7 @@
   fetchpatch2,
   cmake,
   nasm,
+  versionCheckHook,
   testers,
 
   # NUMA support enabled by default on NUMA platforms:
@@ -188,6 +189,10 @@ stdenv.mkDerivation (finalAttrs: {
   + lib.optionalString stdenv.hostPlatform.isMinGW ''
     ln -s $out/bin/*.dll $out/lib
   '';
+
+  doInstallCheck = true;
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
