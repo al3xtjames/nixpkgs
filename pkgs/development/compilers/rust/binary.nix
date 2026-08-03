@@ -102,6 +102,7 @@ rec {
         # "x86_64-darwin" # platform deprecated in nixpkgs
         "aarch64-darwin"
         "i686-freebsd"
+        "x86_64-darwin"
         "x86_64-freebsd"
         "x86_64-solaris"
         "aarch64-linux"
