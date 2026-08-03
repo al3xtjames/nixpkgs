@@ -324,6 +324,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       "aarch64-linux"
       "riscv64-linux"
       "loongarch64-linux"
+      "x86_64-darwin"
       "aarch64-darwin"
     ];
   };
