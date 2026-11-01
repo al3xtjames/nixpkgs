@@ -42,6 +42,7 @@ let
     inherit (download) url stripRoot;
     hash =
       {
+        x86_64-darwin = "sha256-7EPn9yi9nJ1+nsN3PduNMh85A9c7V37ETKSO402JGiM=";
         aarch64-darwin = "sha256-Hb3JLggEQzrNFGrmCQHN4QbGQXCifHL6SYOtQtVLPH4=";
       }
       .${system} or throwSystem;
@@ -50,6 +51,7 @@ in
 {
   x86_64-linux = firefox-linux;
   aarch64-linux = firefox-linux;
+  x86_64-darwin = firefox-darwin;
   aarch64-darwin = firefox-darwin;
 }
 .${system} or throwSystem

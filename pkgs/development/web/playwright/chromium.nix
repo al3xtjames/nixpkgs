@@ -130,6 +130,7 @@ let
     inherit (download) url stripRoot;
     hash =
       {
+        x86_64-darwin = "sha256-71/DNvoFn+t9u98l3ZH8K6K2q+crqsU1tEcpDCbY/2c=";
         aarch64-darwin = "sha256-eDKWZd9qOqZIbjrXypzDMh3ivvJwZI75+NzCVlHw8CA=";
       }
       .${system} or throwSystem;
@@ -138,6 +139,7 @@ in
 {
   x86_64-linux = chromium-linux;
   aarch64-linux = chromium-linux;
+  x86_64-darwin = chromium-darwin;
   aarch64-darwin = chromium-darwin;
 }
 .${system} or throwSystem
