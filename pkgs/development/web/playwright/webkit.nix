@@ -206,6 +206,7 @@ let
     inherit (download) url stripRoot;
     hash =
       {
+        x86_64-darwin = "sha256-foTI63GZ+C2vXtdRrMQNqcLTIDcqmcLOnTbyzanem/w=";
         aarch64-darwin = "sha256-SF87SDhsGdJUWbUY1AFoTWi+AURiOmksP7cr5+poCFA=";
       }
       .${system} or throwSystem;
@@ -214,6 +215,7 @@ in
 {
   x86_64-linux = webkit-linux;
   aarch64-linux = webkit-linux;
+  x86_64-darwin = webkit-darwin;
   aarch64-darwin = webkit-darwin;
 }
 .${system} or throwSystem
