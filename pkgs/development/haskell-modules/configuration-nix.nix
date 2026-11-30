@@ -418,9 +418,21 @@ builtins.intersectAttrs super {
     # <https://pandoc.org/pandoc-server.html#description>.
     # It's simpler to just enable this globally rather than building multiple pandocs.
     (enableCabalFlag "embed_data_files")
-    # pandoc still references these data files and we can't prevent their installation.
-    # pkgs.pandoc removes the reference to $out, so having everything in one place is best.
-    (overrideCabal { enableSeparateDataOutput = false; })
+    (overrideCabal (drv: {
+      # pandoc still references these data files and we can't prevent their installation.
+      # pkgs.pandoc removes the reference to $out, so having everything in one place is best.
+      enableSeparateDataOutput = false;
+
+      # Pandoc's command tests run in a child process with limited environment
+      # variables. Add SSL_CERT_FILE to avoid falling back to /usr/bin/security
+      # on Darwin, which is not allowed by the sandbox:
+      # https://github.com/NixOS/nixpkgs/issues/595355
+      patches = drv.patches or [ ] ++ [
+        (pkgs.replaceVars ./patches/pandoc-tests-set-ssl-cert-file.patch {
+          caBundle = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+        })
+      ];
+    }))
   ];
 
   # So pandoc-server can be used:
