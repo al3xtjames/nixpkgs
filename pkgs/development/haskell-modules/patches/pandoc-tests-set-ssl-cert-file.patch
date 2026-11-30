@@ -1,0 +1,12 @@
+diff --git a/test/Tests/Helpers.hs b/test/Tests/Helpers.hs
+index 081611ed9..e89a00d92 100644
+--- a/test/Tests/Helpers.hs
++++ b/test/Tests/Helpers.hs
+@@ -101,6 +101,7 @@ setupEnvironment testExePath = do
+            ("TMP",".") :
+            ("LANG","en_US.UTF-8") :
+            ("HOME", "./") :
++           ("SSL_CERT_FILE", "@caBundle@") :
+            maybe [] ((:[]) . ("pandoc_datadir",)) mpdd ++
+            maybe [] ((:[]) . ("LD_LIBRARY_PATH",)) mldpath ++
+            maybe [] ((:[]) . ("DYLD_LIBRARY_PATH",)) mdyldpath
