@@ -8,9 +8,6 @@
   alsa-lib,
   aws-lc,
   bubblewrap,
-  clang,
-  cmake,
-  gitMinimal,
   gst_all_1,
   libcap,
   libclang,
@@ -160,18 +157,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    clang
-    cmake
-    gitMinimal
     installShellFiles
     pkg-config
   ];
 
   buildInputs = [
     aws-lc
-    libclang
     oniguruma
-    openssl
     sqlite
     zstd
   ]
@@ -186,6 +178,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libcap
+    openssl
   ];
 
   # NOTE: set LIBCLANG_PATH so bindgen can locate libclang, and adjust
