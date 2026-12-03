@@ -66,10 +66,15 @@ stdenv.mkDerivation (finalAttrs: {
     '';
   };
 
-  postPatch = lib.optionalString stdenv.hostPlatform.isMinGW ''
-    substituteInPlace CPP/7zip/7zip_gcc.mak C/7zip_gcc_c.mak \
-      --replace-fail windres.exe ${stdenv.cc.targetPrefix}windres
-  '';
+  postPatch =
+    lib.optionalString stdenv.hostPlatform.isMinGW ''
+      substituteInPlace CPP/7zip/7zip_gcc.mak C/7zip_gcc_c.mak \
+        --replace-fail windres.exe ${stdenv.cc.targetPrefix}windres
+    ''
+    + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
+      substituteInPlace CPP/7zip/var_mac_x64.mak C/var_mac_x64.mak \
+        --replace-fail "MY_ARCH+= -mmacosx-version-min=10.15" "MY_ARCH+="
+    '';
 
   env.NIX_CFLAGS_COMPILE = toString (
     [
