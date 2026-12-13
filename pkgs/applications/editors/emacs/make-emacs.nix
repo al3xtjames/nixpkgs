@@ -164,6 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
     patches fetchpatch
     ++ [
       ./load-the-early-default-library-after-early-init.el.patch
+      ./gnutls-get-files-ignore-errors.patch
     ]
     ++ lib.optionals withNativeCompilation [
       (replaceVars ./native-comp-driver-options-30.patch {

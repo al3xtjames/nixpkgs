@@ -1,0 +1,14 @@
+diff --git a/lisp/net/gnutls.el b/lisp/net/gnutls.el
+index aa0eb7e08de..f75dc988a51 100644
+--- a/lisp/net/gnutls.el
++++ b/lisp/net/gnutls.el
+@@ -376,7 +376,8 @@ defaults to GNUTLS_VERIFY_ALLOW_X509_V1_CA_CRT."
+ (defun gnutls--get-files (files)
+   (cl-loop for f in files
+            if f do (setq f (if (functionp f) (funcall f) f))
+-           append (cl-delete-if-not #'file-exists-p (file-expand-wildcards f t))))
++           append (cl-delete-if-not #'file-exists-p
++                                    (ignore-errors (file-expand-wildcards f t)))))
+ 
+ (defun gnutls-trustfiles ()
+   "Return a list of usable trustfiles."
