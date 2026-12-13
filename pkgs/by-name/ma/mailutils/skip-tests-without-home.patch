@@ -1,0 +1,21 @@
+diff --git a/comsat/tests/testsuite.at b/comsat/tests/testsuite.at
+index 7c1f8bb..cc3fe58 100644
+--- a/comsat/tests/testsuite.at
++++ b/comsat/tests/testsuite.at
+@@ -141,0 +142 @@
++test -d "$HOME" || AT_SKIP_TEST
+diff --git a/imap4d/tests/clt_list.at b/imap4d/tests/clt_list.at
+index 12e8d40..4b4f0f1 100644
+--- a/imap4d/tests/clt_list.at
++++ b/imap4d/tests/clt_list.at
+@@ -36,6 +36,7 @@ make_config spool
+ ])
+ 
+ AT_CHECK([
++test -d "$HOME" || AT_SKIP_TEST
+ m4_changecom([//])
+ testclient imap4d.conf 'imapfolder url=$URL dnl
+             list "" "" dnl
+-- 
+2.39.2
+
