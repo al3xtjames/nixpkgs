@@ -102,6 +102,10 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://cgit.git.savannah.gnu.org/cgit/mailutils.git/patch/?id=6e038f04d575731cf90a44cf0114e485a9827a26";
       hash = "sha256-kamIiQty+/PEB9gC4tPsEMzz1GMGuZAe+DXqjdTeg70=";
     })
+    # Avoid accessing $HOME in the Darwin sandbox
+    ./skip-tests-without-home.patch
+    # Avoid reading /etc/mail.rc in the Darwin sandbox
+    ./disable-system-mailrc-in-testsuite.patch
   ];
 
   enableParallelBuilding = true;
@@ -118,6 +122,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional (!pythonSupport) "--without-python"
   ++ lib.optional (!guileSupport) "--without-guile";
+
+  __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
     dejagnu
