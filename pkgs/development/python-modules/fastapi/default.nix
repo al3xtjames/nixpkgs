@@ -125,6 +125,8 @@ buildPythonPackage (finalAttrs: {
     ++ uvicorn.optional-dependencies.standard;
   };
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     a2wsgi
     anyio
